@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#151e30">
+    <meta name="description" content="GEU campus attendance workspace">
+    <title>GEU — Campus Attendance</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <img
+                class="brand-logo"
+                src="/static/geu-logo.png"
+                alt="Graphic Era Deemed to be University logo"
+            >
+            <div class="brandname">GEU</div>
+            <small>Campus attendance</small>
+        </div>
+
+        <div class="navgroup">WORKSPACE</div>
+        <button class="nav active" data-page="overview">
+            <span>◫</span> Dashboard
+        </button>
+
+        <div class="navgroup">ATTENDANCE</div>
+        <button class="nav" data-page="students">
+            <span>♙</span> Student directory
+        </button>
+        <button class="nav" data-page="live">
+            <span>◎</span> Take attendance
+        </button>
+        <button class="nav" data-page="reports">
+            <span>▤</span> Session reports
+        </button>
+
+        <div class="navgroup">RESOURCES</div>
+        <button class="nav" data-page="guide">
+            <span>◇</span> Project guide
+        </button>
+
+        <div class="sidefoot">
+            <b>LOCAL WORKSPACE</b>
+            <span>Records stored locally</span>
+            <small>GEU / Web 1.0</small>
+        </div>
+    </aside>
+
+    <main>
+        <header>
+            <div>
+                <small>BCA DEPARTMENT</small>
+                <b id="crumb">Workspace / Dashboard</b>
+            </div>
+            <span id="today"></span>
+            <span class="pill">● LOCAL WORKSPACE</span>
+            <button class="mobilemenu" id="mobilemenu" aria-label="Open menu">
+                ☰
+            </button>
+        </header>
+
+        <section id="page" class="page"></section>
+
+        <footer>
+            <span class="dot"></span>
+            <span id="status">Ready • All records stay on this computer</span>
+            <span id="camstatus">Camera off</span>
+        </footer>
+    </main>
+
+
+    <button class="ai-launcher" id="ai-launcher" type="button" aria-label="Open GEU AI assistant" aria-expanded="false">
+        <span class="ai-launcher-icon">✦</span>
+        <span><strong>GEU AI</strong><small>Intelligent assistant</small></span>
+        <span class="ai-live-dot"></span>
+    </button>
+
+    <section class="ai-panel" id="ai-assistant" aria-label="GEU AI assistant" aria-hidden="true">
+        <div class="ai-panel-head">
+            <div class="ai-avatar">✦</div>
+            <div class="ai-heading"><strong>GEU Intelligent Assistant</strong><small id="ai-status">Checking AI connection…</small></div>
+            <button class="ai-close" id="ai-close" type="button" aria-label="Close assistant">×</button>
+        </div>
+        <div class="ai-context"><span class="ai-context-dot"></span> Uses a live summary of your local attendance records</div>
+        <div class="ai-messages" id="ai-messages" aria-live="polite">
+            <div class="ai-message ai-bot">Hello! I can help explain your attendance summary and answer questions about the latest session. What would you like to know?</div>
+        </div>
+        <div class="ai-suggestions" id="ai-suggestions">
+            <button type="button" data-ai-prompt="Summarize the latest attendance session.">Latest session summary</button>
+            <button type="button" data-ai-prompt="What attendance insights can you calculate from the current summary?">Attendance insights</button>
+            <button type="button" data-ai-prompt="Explain how this GEU attendance system works.">Explain the system</button>
+        </div>
+        <form class="ai-compose" id="ai-form">
+            <label class="sr-only" for="ai-input">Ask the GEU AI assistant</label>
+            <textarea id="ai-input" rows="1" maxlength="1500" placeholder="Ask about attendance…" required></textarea>
+            <button type="submit" id="ai-send" aria-label="Send message">↑</button>
+        </form>
+        <div class="ai-disclaimer">AI can make mistakes. Verify important attendance decisions in Session Reports.</div>
+    </section>
+
+    <div id="toast" role="status"></div>
+    <script src="/static/app.js"></script>
+</body>
+</html>

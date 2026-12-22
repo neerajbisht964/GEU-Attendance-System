@@ -8,3 +8,8 @@ demo_data/
 build/
 dist/
 *.spec
+
+.env
+.env.*
+*.pem
+*.key

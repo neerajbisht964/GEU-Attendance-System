@@ -1,0 +1,25 @@
+ATTENDIQ | APPROVED COLLEGE PROJECT
+
+1. Read README.md for Python setup and the college presentation walkthrough.
+2. Run: python app.py --demo
+3. For real face enrolment, run: python app.py
+4. To build on Windows, read WINDOWS_BUILD.md and run build_windows.bat.
+
+Included: source, dependencies, launchers, Windows build script, five UI screenshots,
+backend tests, setup/viva notes and original-project attribution.
+
+STATUS: Source and demo tested. Windows EXE not prebuilt. Real webcam testing pending.
+Do not submit real student face samples publicly.
+
+
+## GPT-powered Intelligent Assistant
+
+The browser UI includes a floating GEU AI assistant. It can answer questions using a small live summary calculated by the existing Flask backend. It does not access or send face images or face samples to the AI provider, and it cannot mark attendance. The API key stays on the server.
+
+1. Install the updated dependencies: `pip install -r requirements.txt`
+2. Create an API key in your OpenAI platform account and ensure your account can access the selected model.
+3. In the same Terminal window, set the key: `export OPENAI_API_KEY="your_api_key_here"`
+4. Optional: choose the model name supported by your API account: `export OPENAI_MODEL="gpt-6-astra"`
+5. Start/restart the app: `python3 webapp.py`, then open `http://127.0.0.1:5000`.
+
+If your API account does not provide access to `gpt-6-astra`, set `OPENAI_MODEL` to a model available to your account. API usage may incur charges. Never put the API key in HTML, JavaScript, or a public repository. The existing OpenCV face recognition, local JSON storage, and CSV reports remain in the project.
